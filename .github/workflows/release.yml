@@ -114,7 +114,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           archive="$APP_NAME-macos-arm64.zip"
-          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$VERSION")"
+          notes="$(npx --yes @nilambar/flatlog@3.0.0 get-release-notes "$VERSION")"
           if [ -z "$notes" ]; then
             echo "no notes for $VERSION" >&2
             exit 1
