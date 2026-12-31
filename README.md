@@ -6,15 +6,14 @@
 
 **One window. One shell. Nothing in the way.**
 
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/zevterm?label=release&color=blue)](https://github.com/ernilambar/zevterm/releases/latest)
+[![Supported platforms](https://img.shields.io/badge/platform-macOS%2015%2B-blue?logo=apple)](#quick-start)
+[![License](https://img.shields.io/github/license/ernilambar/zevterm?label=license&color=blue)](LICENSE)
+
 A minimal, GPU-accelerated terminal emulator for macOS. A real shell runs on a
 PTY in a small native window rendered by go-gui and go-term — no browser
 engine, no tabs, no panes, and one optional TOML file to change the window,
 font, theme, and terminal.
-
-[![Latest release](https://img.shields.io/github/v/release/ernilambar/zevterm?style=flat&logo=github&label=release&color=007ec6)](https://github.com/ernilambar/zevterm/releases/latest)
-[![macOS 15 or later, Apple Silicon](https://img.shields.io/badge/macOS%2015%2B-Apple%20Silicon-007ec6?style=flat&logo=apple)](#quick-start)
-[![Go 1.27 or later](https://img.shields.io/github/go-mod/go-version/ernilambar/zevterm?style=flat&logo=go&logoColor=white&label=Go&color=007ec6)](https://go.dev)
-[![License](https://img.shields.io/github/license/ernilambar/zevterm?style=flat&label=License&color=007ec6)](LICENSE)
 
 ## Quick start
 
