@@ -64,22 +64,22 @@ scroll-page-up = "none"  # hand PageUp back to the child
 
 ### Top level
 
-| Key | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `config_file` | string | `""` | Another file to load as a base before this one; see [Includes](#includes). |
-| `[keybindings]` | table | — | Terminal key overrides; see [`[keybindings]`](#keybindings). |
+| Key             | Type   | Default | Meaning                                                                    |
+| --------------- | ------ | ------- | -------------------------------------------------------------------------- |
+| `config_file`   | string | `""`    | Another file to load as a base before this one; see [Includes](#includes). |
+| `[keybindings]` | table  | —       | Terminal key overrides; see [`[keybindings]`](#keybindings).               |
 
 ### `[window]`
 
-| Key | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `maximize` | bool | `true` | Open filling the screen's visible area, like Window > Zoom. Set `false` to open at `width`×`height`. Reload Configuration maximizes or restores a running window. |
-| `confirm_on_quit` | bool | `false` | Ask before closing the window or quitting while the shell is still running. A shell that exits on its own closes the window without a prompt. |
-| `width` | int | `1000` | Initial window width in points; must be positive. |
-| `height` | int | `640` | Initial window height in points; must be positive. |
-| `min_width` | int | `400` | Minimum width the user can resize to; must be positive. |
-| `min_height` | int | `240` | Minimum height the user can resize to; must be positive. |
-| `padding` | int | `8` | Inset in points from the window edge to the terminal; `0`–`64`. |
+| Key               | Type | Default | Meaning                                                                                                                                                           |
+| ----------------- | ---- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maximize`        | bool | `true`  | Open filling the screen's visible area, like Window > Zoom. Set `false` to open at `width`×`height`. Reload Configuration maximizes or restores a running window. |
+| `confirm_on_quit` | bool | `false` | Ask before closing the window or quitting while the shell is still running. A shell that exits on its own closes the window without a prompt.                     |
+| `width`           | int  | `1000`  | Initial window width in points; must be positive.                                                                                                                 |
+| `height`          | int  | `640`   | Initial window height in points; must be positive.                                                                                                                |
+| `min_width`       | int  | `400`   | Minimum width the user can resize to; must be positive.                                                                                                           |
+| `min_height`      | int  | `240`   | Minimum height the user can resize to; must be positive.                                                                                                          |
+| `padding`         | int  | `8`     | Inset in points from the window edge to the terminal; `0`–`64`.                                                                                                   |
 
 `padding` gives the grid breathing room and keeps the first column clear of
 the window's rounded corners. `0` is allowed and leaves the grid at the
@@ -91,11 +91,11 @@ A `min_width`/`min_height` larger than the opening size is lowered to
 
 ### `[font]`
 
-| Key | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `family` | string | `"Menlo"` | Font family name. An empty value quietly falls back to the default. |
-| `size` | number | `12` | Point size, from 6 through 72 inclusive. |
-| `disable_ligatures` | bool | `false` | Turn off the `liga`, `calt`, `clig` and `dlig` features, so a ligature font draws plain characters. |
+| Key                 | Type   | Default   | Meaning                                                                                             |
+| ------------------- | ------ | --------- | --------------------------------------------------------------------------------------------------- |
+| `family`            | string | `"Menlo"` | Font family name. An empty value quietly falls back to the default.                                 |
+| `size`              | number | `12`      | Point size, from 6 through 72 inclusive.                                                            |
+| `disable_ligatures` | bool   | `false`   | Turn off the `liga`, `calt`, `clig` and `dlig` features, so a ligature font draws plain characters. |
 
 The size range is a usability bound: below 6 points text is unreadable, above
 72 a single cell no longer fits the 24×80 grid the PTY starts with. A value
@@ -107,9 +107,9 @@ Ligatures come from the font itself: Fira Code and JetBrains Mono draw `->`,
 
 ### `[theme]`
 
-| Key | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `name` | string | `""` | A theme from go-term's bundled iTerm2-Color-Schemes corpus, or `Default`. |
+| Key    | Type   | Default | Meaning                                                                   |
+| ------ | ------ | ------- | ------------------------------------------------------------------------- |
+| `name` | string | `""`    | A theme from go-term's bundled iTerm2-Color-Schemes corpus, or `Default`. |
 
 Matching is case-insensitive, so `catppuccin mocha` and `Catppuccin Mocha`
 select the same theme; the corpus spelling is what gets stored internally.
@@ -127,16 +127,16 @@ partial palette fallback.
 
 ### `[terminal]`
 
-| Key | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `scrollback_rows` | int | `10000` | History rows kept above the screen. `0` keeps go-term's own default (5000), a positive value caps history, a negative value disables it. A value above go-term's cap of 100000 is logged and replaced by 10000. |
-| `cursor_style` | string | `"block"` | Cursor shape: `block`, `underline` or `bar`. |
-| `cursor_blink` | bool | `true` | Whether the cursor blinks. |
-| `cursor_lock` | bool | `false` | Ignore the child's cursor-shape requests (DECSCUSR) for the life of the window. |
-| `shell` | string | `""` | Shell to run. Empty selects `$SHELL`, then the OS login shell. |
-| `dir` | string | `""` | Starting directory. Empty restores the previous session's directory, then home. |
-| `allow_osc52` | bool | `false` | Let a program write the system clipboard through OSC 52. |
-| `download_dir` | string | `""` | Directory for OSC 1337 `File=` transfers. Empty disables transfers. |
+| Key               | Type   | Default   | Meaning                                                                                                                                                                                                         |
+| ----------------- | ------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scrollback_rows` | int    | `10000`   | History rows kept above the screen. `0` keeps go-term's own default (5000), a positive value caps history, a negative value disables it. A value above go-term's cap of 100000 is logged and replaced by 10000. |
+| `cursor_style`    | string | `"block"` | Cursor shape: `block`, `underline` or `bar`.                                                                                                                                                                    |
+| `cursor_blink`    | bool   | `true`    | Whether the cursor blinks.                                                                                                                                                                                      |
+| `cursor_lock`     | bool   | `false`   | Ignore the child's cursor-shape requests (DECSCUSR) for the life of the window.                                                                                                                                 |
+| `shell`           | string | `""`      | Shell to run. Empty selects `$SHELL`, then the OS login shell.                                                                                                                                                  |
+| `dir`             | string | `""`      | Starting directory. Empty restores the previous session's directory, then home.                                                                                                                                 |
+| `allow_osc52`     | bool   | `false`   | Let a program write the system clipboard through OSC 52.                                                                                                                                                        |
+| `download_dir`    | string | `""`      | Directory for OSC 1337 `File=` transfers. Empty disables transfers.                                                                                                                                             |
 
 `cursor_style` is matched case-insensitively, and `beam` is accepted as a
 synonym for `bar`; an empty value keeps `block`, while any other spelling is
@@ -267,13 +267,13 @@ Loading never fails the launch. Problems are written to the log —
 `~/Library/Logs/zevterm.log`, which Console.app also shows, and stderr when run
 from a terminal — and the affected value is replaced by its default:
 
-| Problem | Result |
-| --- | --- |
-| Config file missing | All defaults. |
-| File does not parse (syntax error) | The whole file is ignored. |
-| Unknown key | Logged; the key is ignored; other keys still apply. |
-| Wrong type (`width = "1000"`) | Logged; that value reverts to its default; other keys still apply. |
-| Out-of-range value | Logged; that value reverts to its default. |
+| Problem                            | Result                                                             |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| Config file missing                | All defaults.                                                      |
+| File does not parse (syntax error) | The whole file is ignored.                                         |
+| Unknown key                        | Logged; the key is ignored; other keys still apply.                |
+| Wrong type (`width = "1000"`)      | Logged; that value reverts to its default; other keys still apply. |
+| Out-of-range value                 | Logged; that value reverts to its default.                         |
 
 Repairs are reported once, after all files are merged, and do not name a
 single file because they describe the merged result.

@@ -31,6 +31,7 @@ go build -o zevterm .
 go test ./...
 go vet ./...
 gofmt -w .
+npx prettier@3 --write "**/*.md"
 ./zevterm
 ./scripts/dev.sh [--release]
 ./scripts/bundle.sh
@@ -113,18 +114,18 @@ gofmt -w .
 The version lives only in `const version` in `main.go`.
 
 1. Bump it, promote the unreleased changelog block, and validate with
-   `npx --yes @nilambar/flatlog@3.3.0 validate X.Y.Z`. Run the quality gate.
+   `npx --yes @nilambar/flatlog@3.4.0 validate X.Y.Z`. Run the quality gate.
 2. `release.yml` fails when the release version does not match `const version`,
    and publishes `Zevterm-macos-arm64.zip` and `SHA256SUMS`.
 
 ## Changelog
 
 `CHANGELOG.md` is managed with [flatlog](https://github.com/ernilambar/flatlog)
-via `npx --yes @nilambar/flatlog@3.3.0`; no dependency is added to the repo.
+via `npx --yes @nilambar/flatlog@3.4.0`; no dependency is added to the repo.
 There is no unreleased block at present.
 Released headers are `## X.Y.Z - YYYY-MM-DD`, newest first; bullets stay flat
 and grouped `Added:` → `Changed:` → `Fixed:`. Validate the file with
-`npx --yes @nilambar/flatlog@3.3.0 validate 0.1.1`, which also checks that the
+`npx --yes @nilambar/flatlog@3.4.0 validate 0.1.1`, which also checks that the
 topmost release matches `const version`; `get-release-notes` prints the bullets for a
 release. See flatlog's `CHANGELOG_GUIDE.md` for the full rule list.
 
@@ -133,7 +134,7 @@ release. See flatlog's `CHANGELOG_GUIDE.md` for the full rule list.
 Each must exit 0 before work is complete; `gofmt -l .` must print nothing:
 
 ```bash
-gofmt -l . && go vet ./... && go test ./... && go build -o zevterm . && npx --yes @nilambar/flatlog@3.3.0 validate 0.1.1
+gofmt -l . && go vet ./... && go test ./... && go build -o zevterm . && npx --yes @nilambar/flatlog@3.4.0 validate 0.1.1 && npx prettier@3 --check "**/*.md"
 ```
 
 For UI/runtime changes, also run `./zevterm` and confirm the window opens and
