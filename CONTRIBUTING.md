@@ -1,113 +1,44 @@
 # Contributing
 
-Bug reports, fixes, documentation, and feature work from anyone are welcome.
-The project is maintained by
-[Nilambar Sharma](https://nilambar.net/) ([@ernilambar](https://github.com/ernilambar)).
+Bug reports, fixes, documentation, and feature work from anyone are welcome. See
+[AGENTS.md](AGENTS.md) for setup, commands, conventions and the quality gate.
+The project is maintained by [Nilambar Sharma](https://nilambar.net/)
+([@ernilambar](https://github.com/ernilambar)).
 
-## Install
+## Report a bug or propose a change
 
-### Requirements
-
-- Go 1.27.4 or later (see `go.mod`)
-- macOS 15 (Sequoia) or later on Apple silicon, plus Xcode Command Line
-  Tools — `xcode-select --install`. The Metal backend is Objective-C, so cgo is
-  required. zevterm targets darwin/arm64 only; older macOS versions are not
-  supported.
-
-### Set up
-
-```sh
-git clone git@github.com:ernilambar/zevterm.git
-cd zevterm
-go mod download
-go build -o zevterm .
-```
-
-## Fix and run
-
-```sh
-./zevterm
-```
-
-This opens the native window with a live shell; it needs a graphical macOS
-session.
-
-For the app-bundle path — Dock icon, app menu, LaunchServices registration, and
-the identity in `appinfo.toml` — build, install, and relaunch in one step:
-
-```sh
-./scripts/dev.sh             # debug build
-./scripts/dev.sh --release   # release build, same flags as the release workflow
-```
-
-This replaces `/Applications/<Name>.app` and kills the running copy, so any
-shell session in it is lost. It also installs a `zevterm` CLI shim — in
-`/usr/local/bin` when writable, else `~/.local/bin`, unless `ZEVTERM_BIN_DIR`
-says otherwise — so `zevterm --help` and `zevterm --version` work from a shell.
-`./scripts/bundle.sh` runs the quality gate and builds the same archive a
-release publishes, without installing anything:
-
-```sh
-./scripts/bundle.sh          # dist/<Name>-macos-arm64.zip + SHA256SUMS
-```
-
-The display name and bundle ID live in `appinfo.toml`. `main.go` embeds that
-file for the running app and `cmd/buildapp` reads it when packaging, so the two
-identities cannot drift. Do not add a version to the manifest: the app
-version is `version` in `main.go`.
-
-## Code layout
-
-Everything is `package main` in `main.go` until there is a real reason to split
-packages. `main` wires the window to `term.Term`; `config.go` reads the optional
-settings file and owns the built-in defaults, `theme.go` resolves a configured
-theme name against go-term's bundled corpus and maps its light/dark character
-to the window chrome, `state.go` persists the last shell directory, and
-`loginShell` resolves the shell. The AppKit and libproc calls live in the cgo
-`*_darwin.go` files.
-
-## Check locally before opening a pull request
-
-Run these from the repository root and make sure they all pass:
-
-```sh
-gofmt -l .
-go vet ./...
-go test ./...
-go build ./...
-```
-
-- `gofmt -l .` — must print nothing.
-- `go vet ./...` — reports suspicious constructs.
-- `go test ./...` — runs the test suite.
-- `go build ./...` — confirms the app still compiles.
-
-For UI or runtime changes, also launch the app and confirm the window opens and
-the shell responds.
+Open an issue at <https://github.com/ernilambar/zevterm/issues> with what you
+expected, what happened, and the steps to reproduce.
 
 ## Open a pull request
 
 - Branch off `main`, push your branch, and open a pull request against `main`.
 - Write a clear, concise commit message and pull request description explaining
   what changed and why.
-- Make sure the checks above pass, and mention anything you could not verify
-  locally.
+- Make sure the quality gate in [AGENTS.md](AGENTS.md) passes, and mention
+  anything you could not verify locally.
 
 ## Release
 
-Maintainers only. `version` in `main.go` is the single source of truth, and
-the release workflow rejects a tag that does not match it. Bump the constant,
-pass the quality gate, then tag and push:
+Maintainers only. `version` in `main.go` is the single source of truth, and the
+Release workflow rejects a tag that does not match it.
+
+1. Bump `const version` in `main.go` and promote the unreleased changelog block
+   in `CHANGELOG.md`.
+2. Validate the changelog with
+   `npx --yes @nilambar/flatlog@3.4.0 validate X.Y.Z` and run the quality gate
+   from [AGENTS.md](AGENTS.md).
+3. Commit, tag the version, and push the tag:
 
 ```sh
-# edit version in main.go
 git tag v0.2.0
 git push origin v0.2.0
 ```
 
 The Release workflow builds `darwin/arm64`, packages the `.app` with
 `cmd/buildapp`, and publishes `<Name>-macos-arm64.zip` and `SHA256SUMS` to a
-GitHub Release. Intel Macs and universal binaries are not supported.
+GitHub Release with the notes from `flatlog get-release-notes`. Intel Macs and
+universal binaries are not supported.
 
 ## Resources
 
